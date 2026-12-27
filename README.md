@@ -67,6 +67,7 @@ If a frame won't solve, `vote.py` can often do it with the help of one that did.
 ## Links
 
 - [Southern Carina Observatory](https://www.southerncarina.com)
+- [How to measure an asteroid from your own observatory](https://www.southerncarina.com/articles/how-to-measure-an-asteroid): the method behind these scripts, step by step
 - [How the observatory got its code](https://www.southerncarina.com/articles/x32-mpc-station-code)
 - [X32's live sky](https://x32.southerncarina.com)
 
