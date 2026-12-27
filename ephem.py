@@ -7,7 +7,7 @@ The output holds both positions, from which your site can be worked out: keep it
 Usage: python -I ephem.py <data root> <out ephem.json> <night folder, YYYY-MM-DD>
 Expects <data root>/<object number>/<night>/LIGHT/*.fits, with OBJECT set to the asteroid's number.
 """
-import glob, os, sys, json, urllib.parse, urllib.request
+import glob, os, re, sys, json, urllib.parse, urllib.request
 import numpy as np
 from astropy.io import fits
 from astropy.time import Time
@@ -23,6 +23,7 @@ for f in sorted(glob.glob(os.path.join(root, '*', night, 'LIGHT', '*.fits'))):
     frames.setdefault(h['OBJECT'], []).append((f.replace(chr(92), '/'), h['MJD-AVG'], h['SITELAT'], h['SITELONG'], h['SITEELEV']))
 res = {}
 for obj, fl in frames.items():
+    if not re.fullmatch(r'[0-9]+', str(obj)): sys.exit(f'OBJECT must be the asteroid\'s number, not {obj!r}')
     jds = [m + 2400000.5 for _, m, *_ in fl]
     q = {"format": "json", "COMMAND": f"'{obj};'", "OBJ_DATA": "NO", "MAKE_EPHEM": "YES", "EPHEM_TYPE": "OBSERVER",
          "CENTER": "'500@399'", "TLIST": " ".join(f"'{j:.7f}'" for j in jds), "TLIST_TYPE": "JD", "TIME_TYPE": "UT",
